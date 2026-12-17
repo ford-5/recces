@@ -1,0 +1,150 @@
+/* =====================================================================
+   RECCE'S: the look
+   Borrowed from orienteering maps: white paper, brown contour lines,
+   yellow fields, green woods, blue water, and the route in magenta.
+   Flat colour, thin ruled lines, square corners, no shadows.
+   ===================================================================== */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #1d1a22;
+  --soft: #5d5866;
+  --rule: #1d1a22;
+  --faint: #d9d5de;
+  --course: #a80f78;        /* the magenta route: anything you can press */
+  --on-course: #ffffff;
+  --field: #ffd766;
+  --wood: #a9dba0;
+  --water: #7ccbee;
+  --contour: #c4824a;
+  --narrow: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif;
+}
+/* Night orienteering: the same map by head torch */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12161b;
+    --ink: #f1eef4;
+    --soft: #aaa5b3;
+    --rule: #77717f;
+    --faint: #343a43;
+    --course: #ff7fd0;
+    --on-course: #2a0420;
+    --field: #5d4c14;
+    --wood: #1f4a2b;
+    --water: #17506c;
+    --contour: #94633a;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--body); }
+h1, h2, h3, .brand, .label { font-family: var(--narrow); line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(38px, 7vw, 68px); font-weight: 700; margin: 0 0 16px; letter-spacing: -0.01em; }
+h2 { font-size: 30px; margin: 48px 0 12px; }
+h3 { font-size: 23px; margin: 0; }
+p { max-width: 62ch; margin: 0 0 16px; }
+a { color: var(--course); }
+:focus-visible { outline: 3px solid var(--course); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px;
+  padding: 10px 24px; border-bottom: 2px solid var(--rule); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 28px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--course); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 80px; }
+
+/* ----- things you type in and press ----- */
+input[type="search"], input[type="text"], textarea, select {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: var(--paper);
+  border: 2px solid var(--rule); border-radius: 0; }
+input[type="search"] { font-size: 20px; max-width: 640px; -webkit-appearance: none; appearance: none; }
+::placeholder { color: var(--soft); opacity: 1; }
+button, .button { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 20px; font: 600 17px var(--body);
+  color: var(--on-course); background: var(--course); border: 2px solid var(--course); border-radius: 0; text-decoration: none; cursor: pointer; }
+button.plain { color: var(--course); background: none; }
+button:hover, .button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+
+/* ----- the map on the first page ----- */
+.map { position: relative; height: 480px; margin: 28px 0 0; border: 2px solid var(--rule); overflow: hidden; }
+.map canvas, .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map svg { fill: none; stroke: var(--course); stroke-width: 3; pointer-events: none; }
+.stop { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-24px, -50%);
+  color: var(--ink); text-decoration: none; font: 700 21px/1 var(--narrow); white-space: nowrap; }
+.stop.flip { flex-direction: row-reverse; transform: translate(calc(24px - 100%), -50%); }
+.stop i { flex: none; width: 48px; height: 48px; }          /* keeps room for the symbol drawn in the svg */
+.stop span { background: var(--paper); padding: 5px 8px; }
+.stop:hover span, .stop:focus-visible span { background: var(--course); color: var(--on-course); }
+
+/* ----- lists, ruled like a control description sheet ----- */
+.sheet { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule); }
+.sheet a { display: grid; grid-template-columns: 1fr 110px 110px 130px; gap: 4px 16px; align-items: center; min-height: 54px;
+  padding: 10px 4px; border-bottom: 1px solid var(--faint); color: var(--ink); text-decoration: none; }
+.sheet a:hover b { color: var(--course); text-decoration: underline; text-underline-offset: 4px; }
+.sheet b { font: 600 21px/1.2 var(--narrow); }
+.sheet span { color: var(--soft); font-size: 15px; }
+
+/* ----- a guide: the steps are a course from start to finish ----- */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--rule); margin: 24px 0; }
+.facts div { padding: 10px 14px; border-left: 1px solid var(--rule); }
+.facts div:first-child { border-left: 0; }
+.facts dt { font-size: 14px; color: var(--soft); }
+.facts dd { margin: 0; font: 600 20px var(--narrow); }
+.facts { margin-inline: 0; }
+.guide { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px 56px; align-items: start; }
+.side h2 { margin-top: 0; font-size: 24px; }
+.side ul { margin: 0 0 28px; padding: 0; list-style: none; }
+.side li { padding: 8px 0; border-bottom: 1px solid var(--faint); }
+.slip { background: var(--field); padding: 16px; }
+.slip p { margin: 0; }
+.slip h2 { margin-bottom: 6px; }
+
+.course { list-style: none; margin: 0; padding: 0; }
+.course > li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 18px; padding-bottom: 34px; }
+/* The magenta line between circles. It stops short of them, like on a real map. */
+.course > li:not(:last-child)::after { content: ""; position: absolute; left: 22.5px; top: 54px; bottom: 6px; border-left: 3px solid var(--course); }
+.course svg { width: 48px; height: 48px; fill: none; stroke: var(--course); stroke-width: 3; }
+.course label { display: contents; cursor: pointer; }
+.course input { position: absolute; width: 48px; height: 48px; margin: 0; opacity: 0; cursor: pointer; }
+.ring { display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid var(--course); border-radius: 50%;
+  font: 700 21px var(--narrow); color: var(--course); }
+.course input:checked + .ring { background: var(--course); color: var(--on-course); }
+.course input:focus-visible + .ring { outline: 3px solid var(--ink); outline-offset: 3px; }
+.course h3 { padding-top: 10px; }
+.course p { margin: 6px 0 0; }
+.course .end { align-self: center; font: 600 21px var(--narrow); }
+
+/* ----- choosing ----- */
+fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+legend { font: 600 23px var(--narrow); padding: 0; margin-bottom: 10px; }
+.answers { display: flex; flex-wrap: wrap; gap: 10px; }
+.answers label { position: relative; cursor: pointer; }
+.answers input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.answers span { display: block; padding: 10px 16px; border: 2px solid var(--rule); }
+.answers input:checked + span { background: var(--course); border-color: var(--course); color: var(--on-course); }
+.answers input:focus-visible + span { outline: 3px solid var(--course); outline-offset: 3px; }
+.result { border-top: 2px solid var(--rule); padding: 18px 0; }
+.result:first-of-type h3 { font-size: 36px; }
+.result p { margin: 6px 0; }
+.match { color: var(--soft); font-size: 15px; }
+
+.form { max-width: 640px; }
+.form label { display: block; font-weight: 600; margin: 20px 0 6px; }
+.hint { color: var(--soft); font-size: 15px; }
+
+@media (max-width: 760px) {
+  main { padding: 24px 16px 64px; }
+  .bar { padding: 6px 16px; }
+  .bar nav { gap: 0 18px; }
+  .map { height: 720px; }
+  .sheet a { grid-template-columns: auto auto 1fr; }
+  .sheet b { grid-column: 1 / -1; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(odd) { border-left: 0; }
+  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .guide { grid-template-columns: minmax(0, 1fr); }
+  .side { order: -1; }
+}

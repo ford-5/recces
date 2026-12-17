@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recce's</title>
+  <meta name="description" content="Get a recommendation, or learn how to do it, one checkpoint at a time.">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/"><img src="logo.svg" alt="" width="30" height="30">Recce's</a>
+    <nav>
+      <a href="#/choose">Help me choose</a>
+      <a href="#/card">My card</a>
+      <a href="#/write">Write a guide</a>
+    </nav>
+  </header>
+
+  <!-- app.js fills this in. Which page you see depends on the part of the address after # -->
+  <main id="page" tabindex="-1"></main>
+
+  <!-- Order matters: the information first, then the code that uses it -->
+  <script src="guides.js"></script>
+  <script src="picks.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
