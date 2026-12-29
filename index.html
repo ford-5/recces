@@ -4,27 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recce's</title>
-  <meta name="description" content="Get a recommendation, or learn how to do it, one checkpoint at a time.">
-  <link rel="icon" href="logo.svg">
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Get a recommendation, or learn how to do it, one step at a time.">
+  <meta name="theme-color" content="#ffd21f">
+  <link rel="icon" href="logo.svg?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <header class="bar">
-    <a class="brand" href="#/"><img src="logo.svg" alt="" width="30" height="30">Recce's</a>
+  <header class="bar"><div class="wrap">
+    <a class="brand" href="#/"><img src="logo.svg?v=2" alt="" width="34" height="34">Recce's</a>
     <nav>
       <a href="#/choose">Help me choose</a>
-      <a href="#/card">My card</a>
-      <a href="#/write">Write a guide</a>
+      <a href="#/card">My guides</a>
+      <a href="#/write">Write one</a>
     </nav>
-  </header>
+  </div></header>
 
   <!-- app.js fills this in. Which page you see depends on the part of the address after # -->
   <main id="page" tabindex="-1"></main>
 
+  <!-- ?v=2 makes browsers fetch the new files: raise the number each time you publish -->
   <!-- Order matters: the information first, then the code that uses it -->
-  <script src="guides.js"></script>
-  <script src="picks.js"></script>
-  <script src="map.js"></script>
-  <script src="app.js"></script>
+  <script src="guides.js?v=2"></script>
+  <script src="friends.js?v=2"></script>
+  <script src="picks.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
